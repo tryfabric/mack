@@ -55,7 +55,7 @@ function parseMrkdwn(
     case 'link': {
       return `<${element.href}|${element.tokens
         .flatMap(child => parseMrkdwn(child as typeof element))
-        .join('')}> `;
+        .join('')}>`;
     }
 
     case 'em': {

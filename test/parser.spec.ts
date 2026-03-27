@@ -7,7 +7,22 @@ describe('parser', () => {
     const tokens = marked.lexer('**a ~b~** c[*d*](https://example.com)');
     const actual = parseBlocks(tokens);
 
-    const expected = [slack.section('*a ~b~* c<https://example.com|_d_> ')];
+    const expected = [slack.section('*a ~b~* c<https://example.com|_d_>')];
+
+    expect(actual).toStrictEqual(expected);
+  });
+
+  it('should not add extra spaces around inline links', () => {
+    const tokens = marked.lexer(
+      '- test [abc1234](https://example.com/commit/abc1234) by @user ([DES-123](https://jira.example/DES-123)) ([#456](https://github.example/pull/456))'
+    );
+    const actual = parseBlocks(tokens);
+
+    const expected = [
+      slack.section(
+        '• test <https://example.com/commit/abc1234|abc1234> by @user (<https://jira.example/DES-123|DES-123>) (<https://github.example/pull/456|#456>)'
+      ),
+    ];
 
     expect(actual).toStrictEqual(expected);
   });
