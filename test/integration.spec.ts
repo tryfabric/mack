@@ -46,7 +46,7 @@ a **b** _c_ **_d_ e**
         '59953191-480px'
       ),
       slack.section('> block quote *a*\n> block quote b'),
-      slack.section('<https://apple.com|link> '),
+      slack.section('<https://apple.com|link>'),
       slack.section('• bullet _a_\n• bullet _b_'),
       slack.section('1. number _a_\n2. number _b_'),
       slack.section('• checkbox false\n• checkbox true'),
