@@ -48,6 +48,7 @@
     "@types/jest": "^26.0.23",
     "@types/marked": "^4.0.2",
     "@types/node": "^15.12.4",
+    "eslint": "^7.32.0",
     "gts": "^3.1.0",
     "jest": "^30.2.0",
     "release-it": "^14.11.6",

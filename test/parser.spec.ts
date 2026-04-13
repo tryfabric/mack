@@ -1,6 +1,13 @@
 import * as slack from '../src/slack';
 import {parseBlocks} from '../src/parser/internal';
 import {marked} from 'marked';
+import type {ImageBlock, UrlImageObject} from '@slack/types';
+
+// Helper to access image_url on ImageBlock (narrowed from UrlImageObject union)
+function getImageUrl(block: ImageBlock): string {
+  return (block as UrlImageObject & {type: 'image'; alt_text: string})
+    .image_url;
+}
 
 describe('parser', () => {
   it('should parse basic markdown', () => {
@@ -367,7 +374,7 @@ describe('image block unit tests', () => {
     const result = slack.image('https://example.com/img.jpg', 'Alt text');
 
     expect(result.type).toBe('image');
-    expect(result.image_url).toBe('https://example.com/img.jpg');
+    expect(getImageUrl(result)).toBe('https://example.com/img.jpg');
     expect(result.alt_text).toBe('Alt text');
   });
 
@@ -386,13 +393,13 @@ describe('image block unit tests', () => {
   it('should handle https URLs', () => {
     const result = slack.image('https://example.com/image.png', 'Test image');
 
-    expect(result.image_url).toBe('https://example.com/image.png');
+    expect(getImageUrl(result)).toBe('https://example.com/image.png');
   });
 
   it('should handle http URLs', () => {
     const result = slack.image('http://example.com/image.gif', 'Test image');
 
-    expect(result.image_url).toBe('http://example.com/image.gif');
+    expect(getImageUrl(result)).toBe('http://example.com/image.gif');
   });
 
   it('should handle data URLs', () => {
@@ -400,13 +407,13 @@ describe('image block unit tests', () => {
       'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
     const result = slack.image(dataUrl, 'Data URL image');
 
-    expect(result.image_url).toBe(dataUrl);
+    expect(getImageUrl(result)).toBe(dataUrl);
   });
 
   it('should handle relative URLs for backward compatibility', () => {
     const result = slack.image('/images/logo.png', 'Company logo');
 
-    expect(result.image_url).toBe('/images/logo.png');
+    expect(getImageUrl(result)).toBe('/images/logo.png');
   });
 
   it('should truncate alt text at 2000 characters', () => {
@@ -514,14 +521,14 @@ describe('image block unit tests', () => {
     const url = 'https://example.com/image.png?size=large&format=webp';
     const result = slack.image(url, 'Parameterized image');
 
-    expect(result.image_url).toBe(url);
+    expect(getImageUrl(result)).toBe(url);
   });
 
   it('should handle image URL with fragment identifier', () => {
     const url = 'https://example.com/image.png#section1';
     const result = slack.image(url, 'Image with fragment');
 
-    expect(result.image_url).toBe(url);
+    expect(getImageUrl(result)).toBe(url);
   });
 
   it('should handle long image URL (up to 3000 chars)', () => {
@@ -530,7 +537,7 @@ describe('image block unit tests', () => {
     const url = `https://example.com/image.png?path=${longPath}`;
     const result = slack.image(url, 'Long URL image');
 
-    expect(result.image_url).toBe(url);
+    expect(getImageUrl(result)).toBe(url);
   });
 
   it('should handle alt text with newlines', () => {
@@ -565,7 +572,7 @@ describe('image block unit tests', () => {
 
     for (const url of formats) {
       const result = slack.image(url, 'Alt');
-      expect(result.image_url).toBe(url);
+      expect(getImageUrl(result)).toBe(url);
     }
   });
 
@@ -573,7 +580,7 @@ describe('image block unit tests', () => {
     const url = 'https://user:pass@example.com/secure/image.png';
     const result = slack.image(url, 'Authenticated image');
 
-    expect(result.image_url).toBe(url);
+    expect(getImageUrl(result)).toBe(url);
   });
 
   it('should handle complex alt text with punctuation', () => {
@@ -627,7 +634,7 @@ describe('image block unit tests', () => {
     const result = slack.image('https://example.com/img.png', 'Alt text');
 
     expect(result.type).toBe('image');
-    expect(result.image_url).toBeDefined();
+    expect(getImageUrl(result)).toBeDefined();
     expect(result.alt_text).toBeDefined();
     expect(result.title).toBeUndefined();
   });

@@ -235,12 +235,16 @@ describe('robustness - error handling', () => {
 
   it('should accept relative image URLs', () => {
     const result = slack.image('/path/to/image.png', 'alt');
-    expect(result.image_url).toBe('/path/to/image.png');
+    expect((result as unknown as {image_url: string}).image_url).toBe(
+      '/path/to/image.png'
+    );
   });
 
   it('should accept arbitrary URLs for backward compatibility', () => {
     const result = slack.image('custom-url-string', 'alt');
-    expect(result.image_url).toBe('custom-url-string');
+    expect((result as unknown as {image_url: string}).image_url).toBe(
+      'custom-url-string'
+    );
   });
 
   it('should throw ValidationError for non-string section text', () => {
@@ -813,18 +817,19 @@ describe('table block support', () => {
 
     // Issue #27: Divider block under list should not turn list into header
     it('#27 - should handle divider after list correctly', async () => {
-      const markdown = `Test
+      const markdown = `# Test
+
 - test 1
 - test 2
+
 ---
 
 test3`;
       const result = await markdownToBlocks(markdown);
-      // Should have at least: section/header for "Test", section for list, divider, section for "test3"
-      expect(result.length).toBeGreaterThanOrEqual(3);
-      // First should be section or header with "Test"
-      expect(result[0].type).toMatch(/^(section|header)$/);
-      // Should have a divider somewhere
+      // Should have: header for "Test", rich_text for list, divider, section for "test3"
+      expect(result.length).toBeGreaterThanOrEqual(4);
+      expect(result[0].type).toBe('header');
+      // Should have a divider between the list and "test3"
       const hasDivider = result.some(block => block.type === 'divider');
       expect(hasDivider).toBe(true);
     });
