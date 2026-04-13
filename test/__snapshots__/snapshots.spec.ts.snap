@@ -1,0 +1,1286 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Snapshot Tests Basic Formatting should render bold, italic, and strikethrough 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*bold text* and _italic text_ and ~strikethrough~"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22*bold%20text*%20and%20_italic%20text_%20and%20~strikethrough~%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Basic Formatting should render combined formatting 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*bold with _italic_ inside* and _italic with **bold** inside_"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22*bold%20with%20_italic_%20inside*%20and%20_italic%20with%20**bold**%20inside_%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Basic Formatting should render inline code 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "This is \`inline code\` in a sentence"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22This%20is%20%60inline%20code%60%20in%20a%20sentence%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Block Quotes should render blockquote with formatting 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_quote",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Bold quote",
+              "style": {
+                "bold": true
+              }
+            },
+            {
+              "type": "text",
+              "text": " with _italic_ text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_quote%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Bold%20quote%22%2C%22style%22%3A%7B%22bold%22%3Atrue%7D%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%20with%20_italic_%20text%22%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Block Quotes should render multi-line blockquote 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_quote",
+          "elements": [
+            {
+              "type": "text",
+              "text": "First line\\nSecond line\\nThird line"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_quote%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22First%20line%5CnSecond%20line%5CnThird%20line%22%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Block Quotes should render nested blockquote content 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "> Quote with list:"
+      }
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Item 1"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Item 2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22%3E%20Quote%20with%20list%3A%22%7D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Item%201%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Item%202%22%7D%5D%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Block Quotes should render simple blockquote 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_quote",
+          "elements": [
+            {
+              "type": "text",
+              "text": "This is a quote"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_quote%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22This%20is%20a%20quote%22%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Code Blocks should render code block with TypeScript 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_preformatted",
+          "elements": [
+            {
+              "type": "text",
+              "text": "interface User {\\n  name: string;\\n  age: number;\\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_preformatted%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22interface%20User%20%7B%5Cn%20%20name%3A%20string%3B%5Cn%20%20age%3A%20number%3B%5Cn%7D%22%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Code Blocks should render code block with language 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_preformatted",
+          "elements": [
+            {
+              "type": "text",
+              "text": "function hello() {\\n  console.log(\\"world\\");\\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_preformatted%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22function%20hello()%20%7B%5Cn%20%20console.log(%5C%22world%5C%22)%3B%5Cn%7D%22%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Code Blocks should render simple code block 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_preformatted",
+          "elements": [
+            {
+              "type": "text",
+              "text": "function hello() {\\n  console.log(\\"world\\");\\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_preformatted%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22function%20hello()%20%7B%5Cn%20%20console.log(%5C%22world%5C%22)%3B%5Cn%7D%22%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Complex Documents should render announcement 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "🎉 New Release v2.0"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "We're excited to announce **version 2.0** is now available!"
+      }
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "What's New"
+      }
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Improved performance"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Better error handling"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "New API endpoints"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Try it out: [Download Now](https://example.com/download)"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22%F0%9F%8E%89%20New%20Release%20v2.0%22%7D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22We're%20excited%20to%20announce%20**version%202.0**%20is%20now%20available!%22%7D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22What's%20New%22%7D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Improved%20performance%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Better%20error%20handling%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22New%20API%20endpoints%22%7D%5D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Try%20it%20out%3A%20%5BDownload%20Now%5D(https%3A%2F%2Fexample.com%2Fdownload)%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Complex Documents should render bug report 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Bug Report"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Issue:* Login button not working"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Steps to Reproduce:*"
+      }
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "ordered",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Navigate to login page"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Enter credentials"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Click login button"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Expected:* User logs in\\n**Actual:** Nothing happens"
+      }
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_preformatted",
+          "elements": [
+            {
+              "type": "text",
+              "text": "// Console error:\\nTypeError: Cannot read property 'user'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Priority: **HIGH**"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Bug%20Report%22%7D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22*Issue%3A*%20Login%20button%20not%20working%22%7D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22*Steps%20to%20Reproduce%3A*%22%7D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22ordered%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Navigate%20to%20login%20page%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Enter%20credentials%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Click%20login%20button%22%7D%5D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22*Expected%3A*%20User%20logs%20in%5Cn**Actual%3A**%20Nothing%20happens%22%7D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_preformatted%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%2F%2F%20Console%20error%3A%5CnTypeError%3A%20Cannot%20read%20property%20'user'%22%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Priority%3A%20**HIGH**%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Complex Documents should render complete document 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Project Update"
+      }
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Overview"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "We've made significant progress on the **Q4 roadmap**."
+      }
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Completed Items"
+      }
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "✅ "
+                },
+                {
+                  "type": "text",
+                  "text": "Feature A"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "✅ "
+                },
+                {
+                  "type": "text",
+                  "text": "Feature B"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "☐ "
+                },
+                {
+                  "type": "text",
+                  "text": "Feature C (in progress)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Code Example"
+      }
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_preformatted",
+          "elements": [
+            {
+              "type": "text",
+              "text": "const result = await api.fetch();"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Team Members"
+      }
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "type": "raw_text",
+            "text": "Name"
+          },
+          {
+            "type": "raw_text",
+            "text": "Role"
+          },
+          {
+            "type": "raw_text",
+            "text": "Status"
+          }
+        ],
+        [
+          {
+            "type": "rich_text",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Alice",
+                    "style": {
+                      "bold": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "raw_text",
+            "text": "Lead"
+          },
+          {
+            "type": "raw_text",
+            "text": "Active"
+          }
+        ],
+        [
+          {
+            "type": "rich_text",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Bob",
+                    "style": {
+                      "bold": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "raw_text",
+            "text": "Dev"
+          },
+          {
+            "type": "raw_text",
+            "text": "Active"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_quote",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Remember: Ship early, ship often!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "More details at [our wiki](https://example.com/wiki)."
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Project%20Update%22%7D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Overview%22%7D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22We've%20made%20significant%20progress%20on%20the%20**Q4%20roadmap**.%22%7D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Completed%20Items%22%7D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%E2%9C%85%20%22%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Feature%20A%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%E2%9C%85%20%22%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Feature%20B%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%E2%98%90%20%22%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Feature%20C%20(in%20progress)%22%7D%5D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Code%20Example%22%7D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_preformatted%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22const%20result%20%3D%20await%20api.fetch()%3B%22%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Team%20Members%22%7D%7D%2C%7B%22type%22%3A%22table%22%2C%22rows%22%3A%5B%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Name%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Role%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Status%22%7D%5D%2C%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Alice%22%2C%22style%22%3A%7B%22bold%22%3Atrue%7D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Lead%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Active%22%7D%5D%2C%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Bob%22%2C%22style%22%3A%7B%22bold%22%3Atrue%7D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Dev%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Active%22%7D%5D%5D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_quote%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Remember%3A%20Ship%20early%2C%20ship%20often!%22%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22More%20details%20at%20%5Bour%20wiki%5D(https%3A%2F%2Fexample.com%2Fwiki).%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Headings should render h1 heading 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Main Title"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Main%20Title%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Headings should render h2 heading 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Section Title"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Section%20Title%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Headings should render h3 heading 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Subsection"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Subsection%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Headings should render multiple headings 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Title"
+      }
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Subtitle"
+      }
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Details"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Title%22%7D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Subtitle%22%7D%7D%2C%7B%22type%22%3A%22header%22%2C%22text%22%3A%7B%22type%22%3A%22plain_text%22%2C%22text%22%3A%22Details%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Horizontal Rules should render horizontal rule 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Above"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Below"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Above%22%7D%7D%2C%7B%22type%22%3A%22divider%22%7D%2C%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Below%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Images should render HTML image 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "image",
+      "image_url": "https://example.com/image.png",
+      "alt_text": "Alt text"
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22image%22%2C%22image_url%22%3A%22https%3A%2F%2Fexample.com%2Fimage.png%22%2C%22alt_text%22%3A%22Alt%20text%22%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Images should render image 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "image",
+      "image_url": "https://example.com/image.png",
+      "alt_text": "Alt text"
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22image%22%2C%22image_url%22%3A%22https%3A%2F%2Fexample.com%2Fimage.png%22%2C%22alt_text%22%3A%22Alt%20text%22%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Links should render link with formatting 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Check out [**bold link**](https://example.com)"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Check%20out%20%5B**bold%20link**%5D(https%3A%2F%2Fexample.com)%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Links should render multiple links 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Visit [Google](https://google.com) or [GitHub](https://github.com)"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Visit%20%5BGoogle%5D(https%3A%2F%2Fgoogle.com)%20or%20%5BGitHub%5D(https%3A%2F%2Fgithub.com)%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Links should render simple link 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Check out [Google](https://google.com)"
+      }
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22section%22%2C%22text%22%3A%7B%22type%22%3A%22mrkdwn%22%2C%22text%22%3A%22Check%20out%20%5BGoogle%5D(https%3A%2F%2Fgoogle.com)%22%7D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Lists should render list with formatting 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Bold",
+                  "style": {
+                    "bold": true
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " item"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Italic",
+                  "style": {
+                    "italic": true
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " item"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Code",
+                  "style": {
+                    "code": true
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " item"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Bold%22%2C%22style%22%3A%7B%22bold%22%3Atrue%7D%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%20item%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Italic%22%2C%22style%22%3A%7B%22italic%22%3Atrue%7D%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%20item%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Code%22%2C%22style%22%3A%7B%22code%22%3Atrue%7D%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%20item%22%7D%5D%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Lists should render nested lists 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Level 1"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Back to 1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Level%201%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Back%20to%201%22%7D%5D%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Lists should render ordered list 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "ordered",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "First step"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Second step"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Third step"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22ordered%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22First%20step%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Second%20step%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Third%20step%22%7D%5D%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Lists should render task list 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "☐ "
+                },
+                {
+                  "type": "text",
+                  "text": "Incomplete task"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "✅ "
+                },
+                {
+                  "type": "text",
+                  "text": "Completed task"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "☐ "
+                },
+                {
+                  "type": "text",
+                  "text": "Another task"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%E2%98%90%20%22%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Incomplete%20task%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%E2%9C%85%20%22%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Completed%20task%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22%E2%98%90%20%22%7D%2C%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Another%20task%22%7D%5D%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Lists should render unordered list 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_list",
+          "style": "bullet",
+          "indent": 0,
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "First item"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Second item"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "Third item"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_list%22%2C%22style%22%3A%22bullet%22%2C%22indent%22%3A0%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22First%20item%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Second%20item%22%7D%5D%7D%2C%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Third%20item%22%7D%5D%7D%5D%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Tables should render simple table 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "type": "raw_text",
+            "text": "Name"
+          },
+          {
+            "type": "raw_text",
+            "text": "Age"
+          }
+        ],
+        [
+          {
+            "type": "raw_text",
+            "text": "John"
+          },
+          {
+            "type": "raw_text",
+            "text": "30"
+          }
+        ],
+        [
+          {
+            "type": "raw_text",
+            "text": "Jane"
+          },
+          {
+            "type": "raw_text",
+            "text": "25"
+          }
+        ]
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22table%22%2C%22rows%22%3A%5B%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Name%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Age%22%7D%5D%2C%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22John%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%2230%22%7D%5D%2C%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Jane%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%2225%22%7D%5D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Tables should render table with alignment 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "type": "raw_text",
+            "text": "Left"
+          },
+          {
+            "type": "raw_text",
+            "text": "Center"
+          },
+          {
+            "type": "raw_text",
+            "text": "Right"
+          }
+        ],
+        [
+          {
+            "type": "raw_text",
+            "text": "A"
+          },
+          {
+            "type": "raw_text",
+            "text": "B"
+          },
+          {
+            "type": "raw_text",
+            "text": "C"
+          }
+        ]
+      ],
+      "column_settings": [
+        {
+          "align": "center"
+        },
+        {
+          "align": "right"
+        }
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22table%22%2C%22rows%22%3A%5B%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Left%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Center%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Right%22%7D%5D%2C%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22A%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22B%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22C%22%7D%5D%5D%2C%22column_settings%22%3A%5B%7B%22align%22%3A%22center%22%7D%2C%7B%22align%22%3A%22right%22%7D%5D%7D%5D%7D"
+`;
+
+exports[`Snapshot Tests Tables should render table with formatting 1`] = `
+"{
+  "blocks": [
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "type": "raw_text",
+            "text": "Name"
+          },
+          {
+            "type": "raw_text",
+            "text": "Status"
+          }
+        ],
+        [
+          {
+            "type": "rich_text",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Bold",
+                    "style": {
+                      "bold": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "rich_text",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Italic",
+                    "style": {
+                      "italic": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "rich_text",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "text",
+                    "text": "Code",
+                    "style": {
+                      "code": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "rich_text",
+            "elements": [
+              {
+                "type": "rich_text_section",
+                "elements": [
+                  {
+                    "type": "link",
+                    "text": "Link",
+                    "url": "https://example.com"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
+
+// Block Kit Builder URL:
+// https://app.slack.com/block-kit-builder/#%7B%22blocks%22%3A%5B%7B%22type%22%3A%22table%22%2C%22rows%22%3A%5B%5B%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Name%22%7D%2C%7B%22type%22%3A%22raw_text%22%2C%22text%22%3A%22Status%22%7D%5D%2C%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Bold%22%2C%22style%22%3A%7B%22bold%22%3Atrue%7D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Italic%22%2C%22style%22%3A%7B%22italic%22%3Atrue%7D%7D%5D%7D%5D%7D%5D%2C%5B%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Code%22%2C%22style%22%3A%7B%22code%22%3Atrue%7D%7D%5D%7D%5D%7D%2C%7B%22type%22%3A%22rich_text%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22rich_text_section%22%2C%22elements%22%3A%5B%7B%22type%22%3A%22link%22%2C%22text%22%3A%22Link%22%2C%22url%22%3A%22https%3A%2F%2Fexample.com%22%7D%5D%7D%5D%7D%5D%5D%7D%5D%7D"
+`;
