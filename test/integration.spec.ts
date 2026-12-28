@@ -133,3 +133,18 @@ if (a === 'hi') {
     expect(actual).toStrictEqual(expected);
   });
 });
+
+it('keeps a list and its trailing divider separate', async () => {
+  const blocks = await markdownToBlocks('Test\n- one\n- two\n---\n\nNext');
+  expect(blocks).toEqual([
+    slack.section('Test'),
+    slack.section('• one\n• two'),
+    slack.divider(),
+    slack.section('Next'),
+  ]);
+});
+
+it('keeps ordinary Setext headings', async () => {
+  const blocks = await markdownToBlocks('Title\n---');
+  expect(blocks).toEqual([slack.header('Title')]);
+});
