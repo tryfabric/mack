@@ -262,6 +262,17 @@ function parseToken(
 ): KnownBlock[] {
   switch (token.type) {
     case 'heading':
+      // Marked 4 can consume a list and its divider as a Setext heading.
+      if (
+        /\n {0,3}---+ *\n*$/.test(token.raw) &&
+        /\n {0,3}(?:[-+*]|1[.)])[ \t]+/.test(token.text)
+      ) {
+        const content = marked.lexer(token.text, {
+          ...marked.defaults,
+          tokenizer: new marked.Tokenizer(),
+        });
+        return [...parseBlocks(content, options), divider()];
+      }
       return [parseHeading(token)];
 
     case 'paragraph':
